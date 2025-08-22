@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories</title>
+    <style>
+      /* General Styles */
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #d8e6fc;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* Categories and Brands Section */
+      .categories-container {
+        display: flex;
+        justify-content: space-between;
+        width: 60%;
+        gap: 15px;
+      }
+
+      .categories {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .brands {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 4 buttons per row */
+        gap: 20px;
+        justify-content: center; /* Center the grid horizontally */
+        justify-items: center; /* Center the buttons within each grid cell */
+        display: none;
+      }
+
+      /* Buttons */
+      .category {
+        background-color: #2e7aed;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .brand {
+        color: #2e7aed;
+        font-size: 16px;
+        text-decoration: none;
+        background-color: white;
+        padding: 10px 20px;
+        border: 2px solid #1066e8;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .category:hover,
+      .brand:hover {
+        background-color: #83aae9;
+        transform: scale(1.05);
+      }
+
+      /* Back Button */
+      .back-btn {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        color: #2e7aed;
+        font-size: 16px;
+        text-decoration: none;
+        background-color: white;
+        padding: 10px 20px;
+        border: 2px solid #2e7aed;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .back-btn:hover {
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="categories-container">
+      <div>
+        <h1>Select a Category</h1>
+        <div class="categories">
+          <div class="category" data-category="Shoes">Shoes</div>
+          <div class="category" data-category="Mobiles">Mobiles</div>
+          <div class="category" data-category="Electronics">Electronics</div>
+          <div class="category" data-category="Fashion">Fashion</div>
+          <div class="category" data-category="Accessories">Accessories</div>
+          <div class="category" data-category="Furniture">Furniture</div>
+          <div class="category" data-category="Beauty">Beauty</div>
+          <div class="category" data-category="Appliances">Appliances</div>
+          <div class="category" data-category="Books">Books</div>
+          <div class="category" data-category="Toys">Toys</div>
+          <div class="category" data-category="Sports">Sports</div>
+          <div class="category" data-category="Music">Music</div>
+          <div class="category" data-category="Gaming">Gaming</div>
+          <div class="category" data-category="Tools">Tools</div>
+          <div class="category" data-category="Stationery">Stationery</div>
+          <div class="category" data-category="Grocery">Grocery</div>
+          <div class="category" data-category="Healthcare">Healthcare</div>
+          <div class="category" data-category="Outdoor">Outdoor</div>
+          <div class="category" data-category="Art">Art</div>
+          <div class="category" data-category="Kitchen">Kitchen</div>
+          <div class="category" data-category="Jewelry">Jewelry</div>
+          <div class="category" data-category="Watches">Watches</div>
+          <div class="category" data-category="Travel">Travel</div>
+          <div class="category" data-category="Pet Supplies">Pet Supplies</div>
+        </div>
+      </div>
+      <div>
+        <div class="brands" id="brands"></div>
+      </div>
+    </div>
+
+    <a href="home.html" class="back-btn">Back to Home</a>
+
+    <script>
+      const categories = document.querySelectorAll(".category");
+      const brandsDiv = document.getElementById("brands");
+
+      const brandData = {
+        Shoes: [
+          "Nike",
+          "Adidas",
+          "Puma",
+          "Reebok",
+          "Crocs",
+          "Skechers",
+          "Vans",
+          "Under Armour",
+          "Asics",
+          "Fila",
+          "Hush Puppies",
+          "Timberland",
+          "Clarks",
+          "New Balance",
+          "Merrell",
+          "Salomon",
+          "Keen",
+          "Others",
+        ],
+        Mobiles: [
+          "Apple",
+          "Samsung",
+          "OnePlus",
+          "Xiaomi",
+          "Vivo",
+          "Oppo",
+          "Realme",
+          "Google Pixel",
+          "Nokia",
+          "Sony Xperia",
+          "Huawei",
+          "Lenovo",
+          "Asus",
+          "Motorola",
+          "LG",
+          "Micromax",
+          "Infinix",
+          "Others",
+        ],
+        Electronics: [
+          "Sony",
+          "LG",
+          "Panasonic",
+          "Philips",
+          "Lloyd",
+          "Samsung",
+          "Dell",
+          "HP",
+          "Apple",
+          "Asus",
+          "Lenovo",
+          "Acer",
+          "Microsoft",
+          "Toshiba",
+          "Sharp",
+          "JBL",
+          "Bose",
+          "Others",
+        ],
+        Fashion: [
+          "Zara",
+          "H&M",
+          "Gucci",
+          "Prada",
+          "Louis Vuitton",
+          "Chanel",
+          "Burberry",
+          "Armani",
+          "Versace",
+          "Dior",
+          "Givenchy",
+          "Balenciaga",
+          "Dolce & Gabbana",
+          "Tommy Hilfiger",
+          "Calvin Klein",
+          "Ralph Lauren",
+          "Forever 21",
+          "Others",
+        ],
+        Accessories: [
+          "Fossil",
+          "Titan",
+          "Daniel Wellington",
+          "Casio",
+          "Fastrack",
+          "Michael Kors",
+          "Tory Burch",
+          "Coach",
+          "Kate Spade",
+          "Gucci",
+          "Prada",
+          "Hugo Boss",
+          "Hermes",
+          "Burberry",
+          "Ray-Ban",
+          "Oakley",
+          "Tom Ford",
+          "Others",
+        ],
+        Furniture: [
+          "Ikea",
+          "HomeTown",
+          "Pepperfry",
+          "Urban Ladder",
+          "Wayfair",
+          "Ashley Furniture",
+          "La-Z-Boy",
+          "Haverty's",
+          "Bassett",
+          "Hooker",
+          "Restoration Hardware",
+          "CB2",
+          "Crate & Barrel",
+          "Pottery Barn",
+          "West Elm",
+          "Sauder",
+          "Anthropologie",
+          "Others",
+        ],
+        Beauty: [
+          "Lakme",
+          "Maybelline",
+          "L'Oreal",
+          "MAC",
+          "Agaro",
+          "Estée Lauder",
+          "Clinique",
+          "NARS",
+          "Benefit",
+          "Urban Decay",
+          "Sephora",
+          "NYX",
+          "Shiseido",
+          "Revlon",
+          "BareMinerals",
+          "Too Faced",
+          "Tarte",
+          "Others",
+        ],
+        Appliances: [
+          "Whirlpool",
+          "LG",
+          "Samsung",
+          "Bosch",
+          "Panasonic",
+          "GE Appliances",
+          "Frigidaire",
+          "KitchenAid",
+          "Electrolux",
+          "Maytag",
+          "Haier",
+          "Miele",
+          "Sub-Zero",
+          "Wolf",
+          "Viking",
+          "Thermador",
+          "Kenmore",
+          "Others",
+        ],
+        Books: [
+          "Penguin",
+          "HarperCollins",
+          "Macmillan",
+          "Scholastic",
+          "Oxford",
+          "Simon & Schuster",
+          "Random House",
+          "Bloomsbury",
+          "Hachette",
+          "Vintage",
+          "Knopf",
+          "Tor Books",
+          "Crown",
+          "Ballantine",
+          "Wiley",
+          "Springer",
+          "McGraw-Hill",
+          "Others",
+        ],
+        Toys: [
+          "LEGO",
+          "Mattel",
+          "Fisher-Price",
+          "Hot Wheels",
+          "Hasbro",
+          "Bandai",
+          "Nerf",
+          "Playmobil",
+          "Barbie",
+          "Transformers",
+          "My Little Pony",
+          "Melissa & Doug",
+          "Disney",
+          "Funko",
+          "VTech",
+          "Brio",
+          "LeapFrog",
+          "Others",
+        ],
+        Sports: [
+          "Nike",
+          "Adidas",
+          "Puma",
+          "Under Armour",
+          "Asics",
+          "Reebok",
+          "Wilson",
+          "Yonex",
+          "Spalding",
+          "New Balance",
+          "Rawlings",
+          "Easton",
+          "Babolat",
+          "Head",
+          "Mizuno",
+          "Others",
+        ],
+        Music: [
+          "Yamaha",
+          "Fender",
+          "Gibson",
+          "Roland",
+          "Korg",
+          "Casio",
+          "Ibanez",
+          "Epiphone",
+          "Gretsch",
+          "Tama",
+          "Pioneer",
+          "Marshall",
+          "Shure",
+          "Audio-Technica",
+          "Behringer",
+          "Focusrite",
+          "M-Audio",
+          "Others",
+        ],
+        Gaming: [
+          "Sony",
+          "Microsoft",
+          "Nintendo",
+          "EA",
+          "Ubisoft",
+          "Activision",
+          "Bethesda",
+          "Capcom",
+          "Square Enix",
+          "Rockstar Games",
+          "Epic Games",
+          "Blizzard",
+          "Konami",
+          "Sega",
+          "Bandai Namco",
+          "Atari",
+          "CD Projekt",
+          "Others",
+        ],
+        Tools: [
+          "DeWalt",
+          "Bosch",
+          "Makita",
+          "Stanley",
+          "Craftsman",
+          "Black & Decker",
+          "Ryobi",
+          "Milwaukee",
+          "Hitachi",
+          "Kobalt",
+          "Metabo",
+          "Irwin",
+          "Ridgid",
+          "Skil",
+          "Porter-Cable",
+          "Festool",
+          "Worx",
+          "Others",
+        ],
+        Stationery: [
+          "Camlin",
+          "Faber-Castell",
+          "Pilot",
+          "Luxor",
+          "Cello",
+          "Staedtler",
+          "Reynolds",
+          "Parker",
+          "Sheaffer",
+          "Montblanc",
+          "Cross",
+          "Pentel",
+          "Paper Mate",
+          "Sharpie",
+          "BIC",
+          "Uni-ball",
+          "Zebra",
+          "Others",
+        ],
+        Grocery: [
+          "Big Basket",
+          "Grofers",
+          "Amazon Pantry",
+          "Flipkart Supermart",
+          "Reliance Fresh",
+          "Spencer's",
+          "Nature's Basket",
+          "DMart",
+          "More",
+          "Foodhall",
+          "HyperCity",
+          "Star Bazaar",
+          "Godrej Nature's Basket",
+          "Spar",
+          "Metro",
+          "Future Group",
+          "Easyday",
+          "Others",
+        ],
+        Healthcare: [
+          "Apollo",
+          "Fortis",
+          "Max Healthcare",
+          "Narayana Health",
+          "Medanta",
+          "Columbia Asia",
+          "Manipal Hospitals",
+          "Artemis",
+          "Wockhardt",
+          "BLK Super Speciality",
+          "Rainbow Children's Hospital",
+          "Shalby",
+          "Sunshine",
+          "CARE Hospitals",
+          "Vijaya Hospital",
+          "MGM Healthcare",
+          "Global Hospitals",
+          "Others",
+        ],
+        Outdoor: [
+          "Columbia",
+          "Patagonia",
+          "The North Face",
+          "REI",
+          "Arc'teryx",
+          "Marmot",
+          "Black Diamond",
+          "Mountain Hardwear",
+          "Salomon",
+          "Osprey",
+          "Helly Hansen",
+          "Kuhl",
+          "Eddie Bauer",
+          "Lowe Alpine",
+          "Gregory",
+          "Rab",
+          "Outdoor Research",
+          "Others",
+        ],
+        Art: [
+          "Winsor & Newton",
+          "Daler-Rowney",
+          "Faber-Castell",
+          "Liquitex",
+          "Golden Artist Colors",
+          "Derwent",
+          "Prismacolor",
+          "M. Graham & Co.",
+          "Caran d'Ache",
+          "Sennelier",
+          "Holbein",
+          "Rembrandt",
+          "Copic",
+          "Sakura",
+          "Daniel Smith",
+          "Schmincke",
+          "Tombow",
+          "Others",
+        ],
+        Kitchen: [
+          "Cuisinart",
+          "KitchenAid",
+          "Hamilton Beach",
+          "Breville",
+          "Instant Pot",
+          "Ninja",
+          "Vitamix",
+          "All-Clad",
+          "Le Creuset",
+          "Calphalon",
+          "T-fal",
+          "Farberware",
+          "Lodge",
+          "OXO",
+          "Pyrex",
+          "CorningWare",
+          "Henckels",
+          "Others",
+        ],
+        Jewelry: [
+          "Tanishq",
+          "Kalyan Jewellers",
+          "Malabar Gold",
+          "PC Jeweller",
+          "Joyalukkas",
+          "Tribhovandas Bhimji Zaveri",
+          "CaratLane",
+          "BlueStone",
+          "Senco Gold",
+          "GRT Jewellers",
+          "Sia Art Jewellery",
+          "Amrapali",
+          "Pipa Bella",
+          "Kushal's",
+          "Voylla",
+          "Orra",
+          "Reliance Jewels",
+          "Others",
+        ],
+        Watches: [
+          "Rolex",
+          "Omega",
+          "Tag Heuer",
+          "Seiko",
+          "Casio",
+          "Timex",
+          "Fossil",
+          "Citizen",
+          "Hublot",
+          "Tissot",
+          "Patek Philippe",
+          "Breitling",
+          "Cartier",
+          "Swatch",
+          "Movado",
+          "Panerai",
+          "Audemars Piguet",
+          "Others",
+        ],
+        Travel: [
+          "Samsonite",
+          "American Tourister",
+          "VIP",
+          "Wildcraft",
+          "Skybags",
+          "Delsey",
+          "Safari",
+          "Carlton",
+          "Hidesign",
+          "Tumi",
+          "Bric's",
+          "Puma",
+          "Adidas",
+          "Nike",
+          "Tommy Hilfiger",
+          "Herschel",
+          "Swiss Gear",
+          "Others",
+        ],
+        "Pet Supplies": [
+          "Pedigree",
+          "Whiskas",
+          "Royal Canin",
+          "Himalaya",
+          "Drools",
+          "Me-O",
+          "Purina",
+          "Orijen",
+          "Acana",
+          "Hill's Science Diet",
+          "Taste of the Wild",
+          "Nutro",
+          "Arden Grange",
+          "IAMS",
+          "Farmina",
+          "Blue Buffalo",
+          "Wellness",
+          "Others",
+        ],
+      };
+
+      categories.forEach((category) => {
+        category.addEventListener("click", () => {
+          const selectedCategory = category.getAttribute("data-category");
+          const brands = brandData[selectedCategory];
+          brandsDiv.innerHTML = ""; // Clear previous brands
+
+          brands.forEach((brand) => {
+            const brandButton = document.createElement("div");
+            brandButton.classList.add("brand");
+            brandButton.textContent = brand;
+            brandsDiv.appendChild(brandButton);
+
+            // Add event listener to each brand button
+            brandButton.addEventListener("click", () => {
+              // Navigate to ask-options page
+              window.location.href =
+                "ask-options.html?brand=" + encodeURIComponent(brand);
+            });
+          });
+
+          brandsDiv.style.display = "grid"; // Show the brands section
+        });
+      });
+    </script>
+  </body>
+</html>

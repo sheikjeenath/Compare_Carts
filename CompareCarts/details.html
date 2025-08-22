@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enter Delivery Information</title>
+    <!-- Include Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      /* General Styles */
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #e5edf5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* Header Styles */
+      .header {
+        width: 100%;
+        background-color: #2e7aed;
+        padding: 10px 0;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        color: white;
+      }
+
+      .header a {
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .header a i {
+        margin-right: 8px;
+      }
+
+      .header a:hover {
+        background-color: #84b0f3;
+      }
+
+      /* Container Styles */
+      .container {
+        max-width: 700px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 30px 50px;
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      /* Heading Styles */
+      h2 {
+        margin-bottom: 20px;
+        font-size: 22px;
+        color: #264653;
+      }
+
+      /* Form Styles */
+      form {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      label {
+        margin-top: 10px;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        margin-bottom: 10px;
+      }
+
+      /* Button Styles */
+      .btn {
+        display: inline-block;
+        padding: 12px;
+        background-color: #2e7aed;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background-color: #84b0f3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <a href="home.html"><i class="fas fa-home"></i>Home</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i>Contact Us</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i>About Us</a>
+      <a href="logout.html"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+
+    <div class="container">
+      <h2>Enter Your Delivery Information</h2>
+      <form id="detailsForm">
+        <label for="Product">Product title:</label>
+        <input type="text" id="Product" name="Product" required />
+
+        <label for="ProductID">ProductID:</label>
+        <input type="text" id="ProductID" name="ProductID" required />
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="address">Address:</label>
+        <input type="text" id="address" name="address" required />
+
+        <label for="country">Country:</label>
+        <input type="text" id="country" name="country" required />
+
+        <label for="website">Website/App:</label>
+        <input type="text" id="website" name="website" required />
+
+        <button type="button" class="btn" onclick="submitDetails()">
+          Submit
+        </button>
+      </form>
+    </div>
+
+    <script>
+      function submitDetails() {
+        const Product = document.getElementById("Product").value;
+        const ProductID = document.getElementById("ProductID").value;
+        const name = document.getElementById("name").value;
+        const address = document.getElementById("address").value;
+        // Corrected the ID here
+        const country = document.getElementById("country").value;
+        const website = document.getElementById("website").value;
+
+        if (Product && address && country && website) {
+          // Redirect to post-review.html
+          window.location.href = "post-review.html";
+        } else {
+          alert("Please fill out all fields");
+        }
+      }
+    </script>
+  </body>
+</html>

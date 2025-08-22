@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Reviews</title>
+    <style>
+      /* View Review Page Styles */
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #d5dff6;
+        text-align: center;
+        background-image: url("113.jpeg");
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+
+      h2 {
+        color: #000000;
+        margin: 50px 30px;
+      }
+
+      form {
+        margin-top: 100px;
+      }
+
+      label {
+        display: block;
+        font-size: 25px;
+        margin-bottom: 10px;
+        color: #000000;
+      }
+
+      input[type="text"] {
+        width: 50%;
+        padding: 10px;
+        border: 1px solid #d0d5db;
+        border-radius: 5px 0 0 5px;
+        outline: none;
+      }
+
+      button {
+        padding: 10px 20px;
+        background-color: #2a9d8f;
+        color: white;
+        border: none;
+        border-radius: 0 5px 5px 0;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #21867a;
+      }
+
+      #reviews {
+        margin-top: 20px;
+      }
+
+      .review {
+        background-color: #eef3f7;
+        padding: 15px;
+        margin: 15px auto;
+        border-radius: 5px;
+        text-align: left;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
+        display: flex;
+        align-items: center;
+      }
+
+      .review img {
+        width: 150px;
+        height: 150px;
+        border-radius: 10%;
+        margin-right: 15px;
+      }
+
+      .review h3 {
+        margin: 0 0 5px;
+        color: #264653;
+        font-size: 18px;
+      }
+
+      .review p {
+        margin: 10px 0;
+        font-size: 16px;
+        color: #495057;
+      }
+
+      .back-btn {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        color: #2e7aed;
+        font-size: 16px;
+        text-decoration: none;
+        background-color: white;
+        padding: 10px 20px;
+        border: 2px solid #2e7aed;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .back-btn:hover {
+        background-color: #84b0f3;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>View Reviews</h2>
+    <form id="searchForm">
+      <label>Search Product:</label>
+      <input type="text" id="searchInput" placeholder="Enter Product Name" />
+      <button type="submit">Search</button>
+    </form>
+    <div id="reviews"></div>
+    <a href="categories.html" class="back-btn">Back</a>
+
+    <script>
+      document
+        .getElementById("searchForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // Prevent form submission
+
+          const query = document
+            .getElementById("searchInput")
+            .value.toLowerCase();
+          const reviewsContainer = document.getElementById("reviews");
+          reviewsContainer.innerHTML = ""; // Clear previous reviews
+
+          const sampleReviews = {
+            oneplus_nord: [
+              {
+                username: "@harshi0202",
+                comment:
+                  "I have been using this phone for a month now, and I am blown away by its performance! The camera is amazing, and the battery life is impressive. Highly recommend!",
+                image: "20.jpg",
+              },
+              {
+                username: "@divya999",
+                comment:
+                  "Offers a peak Android experience with a powerful processor, bright display, and improved cameras. It also features Galaxy AI, which provides tools like translation and transcription",
+                image: "21.jpg",
+              },
+              {
+                username: "@sri700",
+                comment:
+                  "Praised for its exceptional performance, camera capabilities, and battery life, with a rating of 4.5/5 stars. The phones camera, in particular, stands out, with improvements to its telephoto lens and ultrawide lens..",
+                image: "22.jpg",
+              },
+              {
+                username: "@divya_saija",
+                comment:
+                  "Praised for its fast performance and high-quality display, with a rating of 4.3/5 stars. Reviewers appreciate its affordable price point, making it a great value flagship option",
+                image: "23.jpg",
+              },
+              {
+                username: "@jeenath",
+                comment: "Not worth the price, disappointed.",
+                image: "300.jpg",
+              },
+              {
+                username: "@shreya",
+                comment: "Expected better performance.",
+                image: "301.jpg",
+              },
+            ],
+            lakme: [
+              {
+                username: "@jyothi899",
+                comment:
+                  "This moisturizer is perfect for combination skin! It is lightweight, non-greasy, and provides SPF 30 protection. It also helps to balance my skin's oil production and reduce acne",
+                image: "1.jpg",
+              },
+              {
+                username: "@ramesh000",
+                comment:
+                  "I was skeptical about using a gel moisturizer, but this one has surprised me. It is oil-free, non-sticky, and provides essential hydration without clogging my pores.",
+                image: "2.jpg",
+              },
+              {
+                username: "@janakiram",
+                comment:
+                  "A reviewer mentioned that it was not moisturizing enough for their dry cheeks, despite having combination skin. They also noted that the products ingredients, although good, were in small percentages.",
+                image: "3.jpg",
+              },
+            ],
+            gadgets: [
+              {
+                username: "@manideep28",
+                comment:
+                  "Apple iPad Air, admired for its sleek design, vibrant display, and seamless user experience.",
+                image: "13.jpg",
+              },
+              {
+                username: "@srinivas1033",
+                comment:
+                  "Samsung Galaxy Watch 6, commended for its stylish design, comprehensive health features, and seamless integration with Samsung devices.",
+                image: "14.jpg",
+              },
+              {
+                username: "@kumar456",
+                comment:
+                  "Dyson V15 Detect, admired for its powerful suction, advanced filtration system, and versatile cleaning modes.",
+                image: "15.jpg",
+              },
+              {
+                username: "@keerthi99",
+                comment: "Expected better performance.",
+                image: "17.jpg",
+              },
+              {
+                username: "@teju8998",
+                comment:
+                  "Nespresso Expert, praised for its sleek design, ease of use, and exceptional coffee quality.",
+                image: "18.jpg",
+              },
+              {
+                username: "@nandini",
+                comment: "Not worth the price, disappointed.",
+                image: "image9.jpg",
+              },
+              {
+                username: "@nayana333",
+                comment:
+                  "Chanel Bleu de Chanel, commended for its sophisticated, long-lasting scent and sleek packaging.",
+                image: "19.jpg",
+              },
+              {
+                username: "@radhakumari000",
+                comment:
+                  "REI Co-op Base Camp 6 Tent, commended for its spacious interior, easy setup, and durable construction.",
+                image: "20.jpg",
+              },
+            ],
+            playstation: [
+              {
+                username: "@krishna677",
+                comment:
+                  "The Lego City Police Station set is fantastic! My kids spent hours building and playing with it, The details are incredible, and the quality is top-notch.",
+                image: "24.jpg",
+              },
+              {
+                username: "@meera_567",
+                comment:
+                  "The Fisher-Price Laugh & Learn Smart Stages Puppy is a great toy for toddlers. It has multiple learning levels and keeps my child entertained with songs and phrases.",
+                image: "25.jpg",
+              },
+              {
+                username: "@johnny_jr",
+                comment:
+                  "Bought the Hot Wheels Track Builder Set for my nephew, and he loves it! The tracks are easy to assemble and provide endless fun with different configurations.",
+                image: "30.jpg",
+              },
+            ],
+            jewellery: [
+              {
+                username: "@anita_gold",
+                comment:
+                  "The gold necklace from Tanishq is exquisite! It has a beautiful design and is perfect for special occasions. I received many compliments.",
+                image: "31.jpg",
+              },
+              {
+                username: "@vikram_diamond",
+                comment:
+                  "I bought a diamond ring from Kalyan Jewellers, and it is stunning. The quality of the diamonds is excellent, and it sparkles brilliantly.",
+                image: "32.jpg",
+              },
+              {
+                username: "@sangeeta_silver",
+                comment:
+                  "The silver anklets from CaratLane are beautiful and elegant. They are well-crafted and add a nice touch to any outfit.",
+                image: "200.jpg",
+              },
+            ],
+            groceries: [
+              {
+                username: "@ravi_fresh",
+                comment:
+                  "The fresh vegetables from BigBasket are of excellent quality. They are always fresh and delivered on time.",
+                image: "500.jpg",
+              },
+              {
+                username: "@priya_grocery",
+                comment:
+                  "I love the variety of organic products available on Amazon Pantry. The quality is great, and the prices are reasonable.",
+                image: "501.jpg",
+              },
+              {
+                username: "@kumar_essentials",
+                comment:
+                  "Grofers has the best deals on daily essentials. The products are good, and the delivery service is reliable.",
+                image: "600.jpg",
+              },
+            ],
+            books: [
+              {
+                username: "@booklover_amy",
+                comment:
+                  "The latest thriller novel I bought from Amazon is a page-turner! The plot is gripping and kept me hooked till the end.",
+                image: "400.jpg",
+              },
+              {
+                username: "@avid_reader",
+                comment:
+                  "I found a rare collection of classic literature on Book Depository. The prices are great, and the shipping is free.",
+                image: "401.jpg",
+              },
+              {
+                username: "@reading_is_fun",
+                comment:
+                  "The children’s books from Scholastic are perfect for my kids. The stories are engaging, and the illustrations are beautiful.",
+                image: "677.jpg",
+              },
+            ],
+            tools: [
+              {
+                username: "@handyman_jack",
+                comment:
+                  "The Bosch cordless drill I purchased from Home Depot is powerful and efficient. It makes my DIY projects much easier.",
+                image: "900.jpg",
+              },
+              {
+                username: "@diy_enthusiast",
+                comment:
+                  "I got a set of Stanley screwdrivers from Lowe’s, and they are very durable and comfortable to use. A great addition to my toolkit.",
+                image: "901.jpg",
+              },
+              {
+                username: "@repair_guru",
+                comment:
+                  "The Black+Decker electric saw I bought from Ace Hardware is excellent. It cuts through wood like butter and is very easy to handle.",
+                image: "902.jpg",
+              },
+            ],
+            stationery: [
+              {
+                username: "@notes_lover",
+                comment:
+                  "The Moleskine notebooks from Staples are perfect for my journaling. The paper quality is superb, and the design is sleek.",
+                image: "image26.jpg",
+              },
+              {
+                username: "@pen_addict",
+                comment:
+                  "I love the variety of pens available at Office Depot. The Pilot G2 gel pens are my favorite; they write smoothly and last long.",
+                image: "image27.jpg",
+              },
+              {
+                username: "@crafty_kid",
+                comment:
+                  "The Crayola art supplies from Michaels are great for my kids’ school projects. The colors are vibrant, and the quality is top-notch.",
+                image: "image28.jpg",
+              },
+            ],
+            shoes: [
+              {
+                username: "@john_doe",
+                comment:
+                  "These sneakers are incredibly comfortable and stylish. I love how they fit and feel during workouts.",
+                image: "9.jpg",
+              },
+              {
+                username: "@susan_smith",
+                comment:
+                  "These running shoes have amazing cushioning, making them perfect for long-distance runs. Highly recommend!",
+                image: "10.jpg",
+              },
+              {
+                username: "@alex_brown",
+                comment:
+                  "The quality of these shoes is great, but the sizing runs a bit small. I had to exchange them for a larger size.",
+                image: "11.jpg",
+              },
+              {
+                username: "@lisa_white",
+                comment:
+                  "I’m in love with these boots! They’re warm, stylish, and perfect for winter.",
+                image: "12.jpg",
+              },
+            ],
+            sports: [
+              {
+                username: "@sportsfan_john",
+                comment:
+                  "This shuttle kit is the perfect weight and grip for outdoor play. It feels great in your hands and bounces well on any surface.",
+                image: "700.jpg",
+              },
+              {
+                username: "@runner_anna",
+                comment:
+                  "These cricket kit is amazing! They provide excellent support, and the comfort level is unbeatable for long runs.",
+                image: "701.jpg",
+              },
+              {
+                username: "@fitness_guru_mark",
+                comment: "Not so impressive as expected.",
+                image: "702.jpg",
+              },
+            ],
+            furniture: [
+              {
+                username: "@sanjana555",
+                comment:
+                  "this is very impressive.i love the entire making for this product.",
+                image: "800.jpg",
+              },
+              {
+                username: "@saranya",
+                comment:
+                  "Not so good but useful for temporary usage in homes and stalls.",
+                image: "801.jpg",
+              },
+              {
+                username: "@sangeeta",
+                comment:
+                  "Very nice product..its too worthy as per rate love this..",
+                image: "802.jpg",
+              },
+            ],
+          };
+
+          if (sampleReviews[query]) {
+            sampleReviews[query].forEach((review) => {
+              const reviewElement = document.createElement("div");
+              reviewElement.classList.add("review");
+              reviewElement.innerHTML = `
+                        <img src="${review.image}" alt="${review.username}">
+                        <div>
+                            <h3>${review.username}</h3>
+                            <p>${review.comment}</p>
+                        </div>
+                    `;
+              reviewsContainer.appendChild(reviewElement);
+            });
+          } else {
+            reviewsContainer.innerHTML =
+              "<p>No reviews found for the entered product.</p>";
+          }
+        });
+    </script>
+  </body>
+</html>

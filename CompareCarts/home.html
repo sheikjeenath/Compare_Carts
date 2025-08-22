@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" href="styles/style.css" />
+    <style>
+      /* General Styles */
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #e5edf5;
+        color: black;
+      }
+      header {
+        background-color: #ffffff;
+        padding: 10px 0;
+        color: rgb(27, 26, 26);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-size: 30px;
+        font-weight: bold;
+        margin-left: 20px;
+        display: flex;
+        align-items: center;
+      }
+      .logo img {
+        height: 150px; /* Adjust the height as needed */
+        margin-right: 50px; /* Space between logo image and text */
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #8bb6f7;
+        padding: 10px 0;
+        width: 60%;
+      }
+      nav a {
+        color: rgb(11, 11, 11);
+        text-decoration: none;
+        padding: 10px 15px;
+        font-size: 16px;
+        margin: 0 10px;
+        display: flex;
+        align-items: center;
+      }
+      nav a:hover {
+        background-color: #81aced;
+        border-radius: 5px;
+      }
+      .nav-icon {
+        margin-right: 8px;
+      }
+      .logout-btn {
+        background-color: #84b0f3;
+        border: none;
+        padding: 10px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-right: 20px;
+        display: flex;
+        align-items: center;
+        color: #030303;
+        text-decoration: none;
+      }
+      .logout-btn:hover {
+        background-color: #84b0f3;
+      }
+      .logout-btn img {
+        width: 40px;
+        height: 30px;
+        margin-right: 8px;
+      }
+      .content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 50px 20px;
+      }
+      .content .text {
+        flex: 1;
+        padding-right: 100px;
+      }
+      .content img {
+        width: 80%;
+        border-radius: 30px;
+        max-width: 600px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px;
+        background-color: #2e7aed;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn:hover {
+        background-color: #84b0f3;
+      }
+      .about-us {
+        background-color: #ffffff;
+        padding: 50px 20px;
+        text-align: center;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        color: black;
+        margin-top: 20px;
+      }
+      footer {
+        background-color: #2e7aed;
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+      }
+    </style>
+    <!-- Font Awesome CDN Link -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="c:/Users/deept/Downloads/Screenshot_from_2024-12-26_14-55-27-removebg-preview.png"
+          alt="Logo"
+        />
+        <h4>Compare Carts</h4>
+      </div>
+      <nav>
+        <a href="home.html"><i class="fas fa-home nav-icon"></i>Home</a>
+        <a href="contact.html"
+          ><i class="fas fa-envelope nav-icon"></i>Contact Us</a
+        >
+        <a href="#about-us" id="about-us-link"
+          ><i class="fas fa-info nav-icon"></i>About Us</a
+        >
+        <a href="index.html"><i class="fas fa-sign-out-alt"></i>Logout</a>
+      </nav>
+    </header>
+    <div class="content">
+      <div class="text">
+        <h1>
+          <i><b>Welcome!...</b></i>
+        </h1>
+        <h3>Amazing things will happen when you listen to the consumer.</h3>
+        <p>
+          Our website is designed to make online shopping easier and more
+          informed. By allowing users to compare products from popular online
+          platforms like Amazon and Flipkart, we provide accurate pricing,
+          detailed specifications, and genuine user reviews all in one place.
+          This helps users make smarter purchasing decisions by offering the
+          best deals and ensuring they choose the right product for their needs.
+          Whether you're looking for the best prices or the most reliable
+          reviews, our platform streamlines the process, making your shopping
+          experience both faster and better.
+        </p>
+        <a href="categories.html" class="btn">Explore the categories..</a>
+      </div>
+      <img
+        src="c:/Users/deept/OneDrive/画像/Screenshots/Screenshot 2024-12-26 212546.png"
+        alt="Shopping"
+      />
+    </div>
+    <div class="about-us" id="about-us">
+      <h2>About Us</h2>
+      <p>
+        Compare Carts is dedicated to helping consumers make informed purchasing
+        decisions. We provide a platform for users to share and explore genuine
+        product reviews, compare prices, and find the best deals available. Our
+        mission is to create a community where trust and transparency are
+        paramount.Compare Carts is dedicated to helping consumers make informed
+        purchasing decisions. We provide a platform for users to share and
+        explore genuine product reviews, compare prices, and find the best deals
+        available. Our mission is to create a community where trust and
+        transparency are paramount.
+      </p>
+    </div>
+    <footer>
+      <p>&copy; 2024 Compare Carts. All rights reserved.</p>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .getElementById("about-us-link")
+          .addEventListener("click", function (event) {
+            event.preventDefault();
+            document
+              .getElementById("about-us")
+              .scrollIntoView({ behavior: "smooth" });
+          });
+      });
+    </script>
+  </body>
+</html>

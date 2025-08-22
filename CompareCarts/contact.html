@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="styles/contact.css" />
+    <style>
+      /* General Styles */
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f7f9fc;
+      }
+      header {
+        background-color: #2e7aed;
+        padding: 10px 0;
+        color: white;
+        text-align: center;
+      }
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+      }
+      nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #8bb6f7;
+        padding: 10px 20px;
+      }
+      nav a {
+        color: rgb(23, 22, 22);
+        text-decoration: none;
+        padding: 10px 20px;
+        font-size: 16px;
+      }
+      nav a:hover {
+        background-color: #81aced;
+        border-radius: 5px;
+      }
+      .logout-btn {
+        background-color: #84b0f3;
+        border: none;
+        padding: 10px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .logout-btn:hover {
+        background-color: #2e7aed;
+      }
+      .logo {
+        font-size: 30px;
+        font-weight: bold;
+        margin-left: 20px;
+        display: flex;
+        align-items: center;
+      }
+      .logo img {
+        height: 70px; /* Adjust the height as needed */
+        margin-right: 50px; /* Space between logo image and text */
+      }
+      .contact-form {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      .contact-form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #264653;
+      }
+      .contact-form label {
+        display: block;
+        margin-bottom: 5px;
+        color: #264653;
+      }
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      .contact-form button {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background-color: #2e7aed;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .contact-form button:hover {
+        background-color: #84b0f3;
+      }
+      footer {
+        background-color: #2e7aed;
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+      }
+
+      .success-message {
+        display: none;
+        color: green;
+        text-align: center;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"></div>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="contact.html">Contact Us</a>
+        <button class="logout-btn" onclick="window.location.href='index.html'">
+          Logout
+        </button>
+      </nav>
+    </header>
+    <div class="contact-form">
+      <h2>Contact Us</h2>
+      <center><h5>comparecarts999@gmail.com</h5></center>
+      <form id="contactForm" action="submit_contact.php" method="post">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="message">Suggestion:</label>
+        <textarea id="message" name="Suggestion" rows="5" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+      <p class="success-message" id="successMessage">
+        Thankyou For Your Suggestion!
+      </p>
+    </div>
+    <footer>
+      <p>&copy; 2024 Compare Carts. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // Get the form and success message elements
+      const form = document.getElementById("contactForm");
+      const successMessage = document.getElementById("successMessage");
+
+      // Add an event listener to the form submission
+      form.addEventListener("submit", function (event) {
+        event.preventDefault(); // Prevent actual form submission
+        successMessage.style.display = "block"; // Show success message
+      });
+    </script>
+  </body>
+</html>
